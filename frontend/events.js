@@ -151,6 +151,7 @@ async function searchEvents() {
     try {
         const results = await apiClient.searchEvents(keyword);
         displayEvents(results);
+        searchResultInfo.textContent = `${results.length}件見つかりました`;
         // バグ: 検索結果件数が表示されない
         // searchResultInfo.textContent = `「${keyword}」の検索結果: ${results.length}件`;
     } catch (error) {

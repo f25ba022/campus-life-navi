@@ -43,6 +43,7 @@ async function searchEvents() {
     try {
         const results = await apiClient.searchEvents(keyword);
         displayEvents(results);
+        searchResultInfo.textContent = `${results.length}件見つかりました`;
         // 検索結果件数を表示する処理が必要
     } catch (error) {
         console.error('検索エラー:', error);
